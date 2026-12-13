@@ -4043,9 +4043,13 @@ def public_folder(folder_ref):
 INTEGRATION_TTL_MAX_DAYS = 3650
 INTEGRATION_UPLOAD_RATE = '60 per minute'
 
-# Для интеграции разрешены ещё и файлы базы данных; веб-загрузка их по-прежнему
+# Для интеграции разрешены ещё и файлы базы данных и аудио (мастер FLAC и
+# готовый MP3 из «АЛЬБИОН: Расшифровка диалогов»); веб-загрузка их по-прежнему
 # не принимает (ALLOWED_EXTENSIONS не меняем).
-INTEGRATION_EXTRA_EXTENSIONS = {'db', 'sqlite', 'sqlite3'}
+INTEGRATION_EXTRA_EXTENSIONS = {
+    'db', 'sqlite', 'sqlite3',
+    'flac', 'mp3', 'ogg', 'opus', 'wav', 'm4a', 'aac', 'wma',
+}
 
 
 def allowed_integration_file(filename):
